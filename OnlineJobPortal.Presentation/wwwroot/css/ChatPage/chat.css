@@ -1,0 +1,73 @@
+.recipient {
+    color: #444 !important;
+    cursor: pointer;
+}
+
+.recipient:hover {
+    background-color: #e4e6ed;
+}
+
+.recipient.active {
+    background-color: #EBF5FF;
+}
+
+.recipient-message .content-container p {
+    margin-bottom: 5px;
+    padding: 3px 12px;
+    background-color: #e4e6ed;
+    border: 1px solid transparent;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.recipient-message .content-container p:not(:only-child):first-child {
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 6px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.recipient-message .content-container p:not(:only-child):last-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+
+
+.sender-message .content-container p:not(:only-child):first-child {
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 6px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 6px;
+}
+
+.sender-message .content-container p:not(:only-child):last-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 15px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 15px;
+}
+
+.sender-message .content-container p {
+    margin-bottom: 5px;
+    padding: 3px 12px;
+    background-color: #0084ff;
+    color: #fff;
+    border: 1px solid transparent;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+ul {
+    list-style-type: none;
+}
+
+ul li {
+    width: 80%;
+}

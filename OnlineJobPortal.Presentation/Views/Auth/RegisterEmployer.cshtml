@@ -1,0 +1,246 @@
+﻿@*
+For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = null;
+}
+
+@model RegisterEmployerViewModel
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css" />
+    <link href="~/area/assets/plugins/waitme/waitMe.min.css" rel="stylesheet">
+    <link href="~/area/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/area/assets/plugins/toastr/toastr.min.css">
+    <title>IT Jobs</title>
+    <style>
+        .glow {
+            text-shadow: 0 0 2px, 0 0 3px;
+        }
+
+        .text-dark {
+            color: #2b3940;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid g-0">
+        <div class="row">
+            <div class="col-12 col-lg-8 px-5">
+                <a class="app-logo text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index">
+                    <h1 class="text-success glow" style="font-family: Poppins, sans-serif; font-weight: 700">IT<span
+                            class="text-dark">Jobs</span></h1>
+                </a>
+                <form method="post" asp-area="" asp-controller="Auth" asp-action="RegisterEmployer" id="registerForm"
+                    class="py-4" enctype="multipart/form-data">
+                    <div class="col-12 py-3">
+                        <h4 class="fw-bold ps-2 border-5 border-start border-success">Tài khoản</h4>
+                        <div class="d-flex flex-column pb-3">
+                            <label class="form-label">Email đăng nhập <span class="text-danger">*</span></label>
+                            <input class="form-control" type="text" asp-for="Email" placeholder="Địa chỉ email">
+                            <span asp-validation-for="Email" class="text-danger error-message"></span>
+                        </div>
+                        <div class="d-flex flex-column pb-3">
+                            <label class="form-label" for="Password">Mật khẩu <span class="text-danger">*</span></label>
+                            <input class="form-control" type="password" asp-for="Password"
+                                placeholder="Mật khẩu (từ 6 đến 50 ký tự)">
+                            <span asp-validation-for="Password" class="text-danger error-message"></span>
+                        </div>
+                        <div class="d-flex flex-column pb-3">
+                            <label class="form-label" for="PasswordConfirm">Nhập lại mật khẩu <span
+                                    class="text-danger">*</span></label>
+                            <input class="form-control" type="password" asp-for="PasswordConfirm"
+                                placeholder="Nhập lại mật khẩu">
+                            <span asp-validation-for="PasswordConfirm" class="text-danger error-message"></span>
+                        </div>
+                    </div>
+                    <div class="col-12 py-3">
+                        <h4 class="fw-bold ps-2 border-5 border-start border-success">Thông tin nhà tuyển dụng</h4>
+                        <div class="col-12 d-flex flex-column pb-3">
+                            <label class="form-label" for="">Họ và tên <span class="text-danger">*</span></label>
+                            <input class="form-control" type="text" asp-for="FullName" placeholder="Họ và tên">
+                            <span asp-validation-for="FullName" class="text-danger error-message"></span>
+                        </div>
+                        <div class="col-12 d-flex flex-column pb-3">
+                            <label class="form-label" for="PhoneNumber">Số điện thoại cá nhân <span
+                                    class="text-danger">*</span></label>
+                            <input class="form-control" type="text" asp-for="PhoneNumber"
+                                placeholder="Số điện thoại cá nhân" maxlength="10" oninput="validateNumericInput(this)">
+                            <span asp-validation-for="PhoneNumber" class="text-danger error-message"></span>
+
+                        </div>
+                        <div class="col-12 row g-0 gap-3 pb-3">
+                            <div class="col d-flex flex-column">
+                                <label class="form-label" for="">Công ty <span class="text-danger">*</span></label>
+                                <input class="form-control" type="text" asp-for="CompanyName" placeholder="Tên công ty">
+                                <span asp-validation-for="CompanyName" class="text-danger error-message"></span>
+                            </div>
+                            <div class="col d-flex flex-column">
+                                <label class="form-label" for="">Vị trí công tác <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select" asp-for="Position">
+                                    <option hidden value="">Chọn vị trí công tác</option>
+                                    <option value="1">Nhân viên</option>
+                                    <option value="2">Trưởng nhóm</option>
+                                    <option value="3">Phó phòng</option>
+                                    <option value="4">Trưởng phòng</option>
+                                    <option value="5">Phó giám đốc</option>
+                                    <option value="6">Giám đốc</option>
+                                    <option value="7">Tổng giám đốc</option>
+                                </select>
+                                <span asp-validation-for="Position" class="text-danger error-message"></span>
+                            </div>
+                        </div>
+                        <div class="col-12 row g-0 gap-3 pb-3">
+                            <div class="col d-flex flex-column">
+                                <label class="form-label" for="">Địa điểm làm việc <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select ls_province" asp-for="ProvinceId"></select>
+                                <span asp-validation-for="ProvinceId" class="text-danger error-message"></span>
+
+                            </div>
+                            <div class="col d-flex flex-column">
+                                <label class="form-label" for="">Quận/huyện<span class="text-danger">*</span></label>
+                                <select class="form-select ls_district" asp-for="DistrictId"></select>
+                                <span asp-validation-for="DistrictId" class="text-danger error-message"></span>
+                            </div>
+                            <div class="col d-flex flex-column d-none">
+                                <label class="form-label" for="">Xã/phường<span class="text-danger">*</span></label>
+                                <select class="form-select" name="ls_ward"></select>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex flex-column pb-3">
+                            <label class="form-label" for="">Website</label>
+                            <input class="form-control" type="text" asp-for="WebsiteUrl"
+                                placeholder="Địa chỉ website công ty">
+                            <span asp-validation-for="WebsiteUrl" class="text-danger error-message"></span>
+                        </div>
+                        <div class="col-12 d-flex flex-column pb-3">
+                            <label class="form-label" for="CompanyLogo">Ảnh logo công ty</label>
+                            <input type="file" accept="image/*" asp-for="CompanyLogo" class="form-control">
+                            <span asp-validation-for="CompanyLogo" class="text-danger error-message"></span>
+                        </div>
+                        <input type="hidden" name="ProvinceName" asp-for="ProvinceName">
+                        <input type="hidden" name="DistrictName" asp-for="DistrictName">
+                        <input type="hidden" name="Address" asp-for="Address">
+                        <input type="text" value="2" hidden asp-for="UserType">
+                    </div>
+                    <button type="submit" class="btn btn-success">Hoàn tất</button>
+                </form>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block justify-self-end g-0 position-fixed end-0">
+                <div id="carouselEmployer" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselEmployer" data-bs-slide-to="0" class="active"
+                            aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carouselEmployer" data-bs-slide-to="1"
+                            aria-label="Slide 2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="~/img/carouselEmployer-01.jpg" class="d-block w-100 min-vh-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block px-3 rounded-3"
+                                style="background-color: rgba(0,0,0,0.3);">
+                                <h5>ITJobs - Online Job Portal</h5>
+                                <p>Mang đến nhiều cơ hội việc làm đầy hứa hẹn đến với các ứng viên.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/img/carouselEmployer-02.jpg" class="d-block w-100 min-vh-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block px-3 rounded-3"
+                                style="background-color: rgba(0,0,0,0.3);">
+                                <h5>ITJobs - Online Job Portal</h5>
+                                <p>Giúp nhà tuyển dụng tìm đến các ứng viên tài năng.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselEmployer"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselEmployer"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/area/assets/plugins/popper.min.js"></script>
+    <script src="~/area/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/area/assets/plugins/toastr/toastr.min.js"></script>
+    <script src="~/area/assets/plugins/waitme/waitMe.min.js"></script>
+    <script src="~/area/assets/plugins/vietnamlocal/vietnamlocalselector.min.js"></script>
+    @{
+        try
+        {
+            var err = ViewBag.ErrorMessage as string;
+            @if (err != null)
+            {
+                <script>
+                    toastr.options = {
+                    timeOut: 2500
+                    };
+                    toastr.warning('@err');
+                </script>
+                ViewBag.ErrorMessage = null;
+            }
+
+        }
+        catch
+        {
+
+        }
+    }
+
+    <script>
+        var localpicker = new LocalPicker({
+            province: "ls_province",
+            district: "ls_district",
+            ward: "ls_ward"
+        });
+    </script>
+    <script>
+        function validateNumericInput(inputElement) {
+            var inputValue = inputElement.value;
+            var numericValue = inputValue.replace(/[^0-9]/g, '');
+            inputElement.value = numericValue;
+        }
+
+        $(document).ready(function () {
+            $("input").attr("autocomplete", "off");
+
+            $(".ls_province").change(function () {
+                var provinceText = $(this).find("option:selected").text();
+                $("input[name='ProvinceName']").val(provinceText);
+            });
+
+            $(".ls_district").change(function () {
+                var districtText = $(this).find("option:selected").text();
+                $("input[name='DistrictName']").val(districtText);
+
+                var provinceText = $(".ls_province").find("option:selected").text();
+
+                var address = districtText + ", Tỉnh " + provinceText;;
+                if (provinceText === "Hồ Chí Minh") {
+                    address = districtText + ", TP. " + provinceText;
+                }
+                $("input[name='Address']").val(address);
+            });
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+
+
+</html>

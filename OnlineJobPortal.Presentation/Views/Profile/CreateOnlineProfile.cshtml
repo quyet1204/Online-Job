@@ -1,0 +1,505 @@
+﻿@model OnlineProfileViewModel
+<link rel="stylesheet" href="~/css/ProfilePage/onlineProfile.css">
+<!--Toastr Plugin CSS-->
+<link href="~/area/assets/plugins/toastr/toastr.min.css" rel="stylesheet">
+
+<main class="container-fluid min-vh-100 bg-light py-4">
+    <div class="container min-vh-100 p-4">
+        <form class="row" method="post" asp-area="" asp-controller="Profile" asp-action="UpdateProfile">
+            <div class="col-12 mb-3">
+                <section class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 gap-lg-5 bg-white p-3 rounded-3">
+                    <div class="avatar-section position-relative">
+                        @if (Model.Candidate.AvatarUrl != null)
+                        {
+                            <img id="avatar_image" src=".@Model.Candidate.AvatarUrl" alt="">
+                        }
+                        else
+                        {
+                            <img id="avatar_image" src="~/img/default_user.png" alt="">
+                        }
+
+                        <input id="avatar_image-file" type="file" accept="image/*" hidden>
+                        <input type="text" hidden>
+                        <a role="button" onclick="$('#avatar_image-file').click()"
+                           class="position-absolute text-center avatar-section__button" data-bs-toggle="tooltip"
+                           data-bs-placement="bottom" title="Đổi ảnh đại diện">
+                            <i class="fa-solid fa-camera"></i>
+                        </a>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="border-bottom">
+                            <h3>@Model.Candidate.FullName</h3>
+                            <div class="d-flex gap-3 align-items-baseline">
+                                @if (@Model.Resume != null && @Model.Resume.Position != null)
+                                {
+                                    <span class="text-muted fw-bold fs-5" id="section-info-position">@Model.Resume?.Position</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fw-bold fs-5" id="section-info-position">Vị trí công việc</span>
+                                }
+                                @if (@Model.Resume != null && @Model.Resume.Position != null)
+                                {
+                                    <span class="text-muted fw-bold fs-6" id="section-info-year-of-experiences">@Model.Resume?.YearOfExperiences</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fw-bold fs-6" id="section-info-year-of-experiences">Số năm kinh nghiệm</span>
+
+                                }
+                            </div>
+                            <span class="text-muted fs-6">@Model.Candidate.Address</span>
+                        </div>
+                        <div class="py-3">
+                            <a role="button" class="btn btn-outline-primary"
+                               onclick="$('#upload-cv').click()">Upload CV</a>
+                            <input id="upload-cv" type="file" accept=".pdf, .doc, .docx" hidden>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <input type="text" asp-for="@Model.Resume!.Id" hidden>
+                        <section class="d-flex flex-column bg-white rounded-3 p-3">
+                            <div class="d-flex gap-3 border-bottom">
+                                <div class="flex-grow-1 d-flex flex-column">
+                                    <h5>Vị trí ứng tuyển</h5>
+                                    <p>
+                                        Thêm thông tin về vị trí mà bạn muốn ứng tuyển, có thể kèm thêm số năm kinh nghiệm trên vị trí này.
+                                    </p>
+                                </div>
+                                <div class="flex-shrink-0 ps-4">
+                                    <a role="button" class="fw-bold fs-5 text-muted btn-show-modal">
+                                        <i class="fa-regular fa-pen-to-square" data-info-area="Vị trí ứng tuyển"
+                                           data-bs-toggle="modal" data-bs-target="#staticBackdrop"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="position-container">
+                                <p class="my-3 p-2" style="background-color: #f5f5f5; font-size: 0.9rem;">
+                                    @if (Model.Resume != null && Model.Resume.Position != null)
+                                    {
+                                        <span>@Model.Resume.Position - @Model.Resume.YearOfExperiences</span>
+                                    }
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12">
+                        <input type="text" asp-for="@Model.Resume!.Id" hidden>
+                        <section class="d-flex flex-column bg-white rounded-3 p-3">
+                            <div class="d-flex gap-3 border-bottom">
+                                <div class="flex-grow-1 d-flex flex-column">
+                                    <h5>Tóm tắt</h5>
+                                    <p>
+                                        Cung cấp thông tin chi tiết giúp chúng tôi dễ dàng tìm kiếm những công việc phù
+                                        hợp
+                                        với bạn.
+                                    </p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <img src="~/img/summary.svg" alt="">
+                                </div>
+                                <div class="flex-shrink-0 ps-4">
+                                    <a role="button" class="fw-bold fs-5 text-muted btn-show-modal">
+                                        <i class="fa-regular fa-pen-to-square" data-info-area="Tóm tắt"
+                                           data-bs-toggle="modal" data-bs-target="#staticBackdrop"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="summary-container">
+                                <p class="my-3 p-2" style="background-color: #f5f5f5; font-size: 0.9rem;">
+                                    @if (Model.Resume != null && Model.Resume.CareerGoal != null)
+                                    {
+                                        @Model.Resume.CareerGoal
+                                    }
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12">
+                        <section class="d-flex flex-column bg-white rounded-3 p-3">
+                            <div class="d-flex border-bottom">
+                                <div class="flex-grow-1 d-flex flex-column">
+                                    <h5>Kỹ năng</h5>
+                                    <p>
+                                        Chọn những kỹ năng thể hiện bạn phù hợp với vị trí, giúp bạn thu hút sự chú ý của
+                                        nhà
+                                        tuyển dụng và xem bạn là lựa chọn phù hợp.
+                                    </p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <img src="~/img/skill.svg" alt="">
+                                </div>
+                                <div class="flex-shrink-0 ps-4">
+                                    <a role="button" class="fw-bold fs-5 text-muted btn-show-modal">
+                                        <i class="fa-regular fa-pen-to-square" data-info-area="Kỹ năng"
+                                           data-bs-toggle="modal" data-bs-target="#staticBackdrop"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="skill-container">
+                                <p class="d-flex gap-3 my-3 p-2 flex-wrap" style="background-color: #f5f5f5;">
+                                    @if (Model.Resume != null && Model.Resume.CandidateSkills.Count > 0)
+                                    {
+                                        @foreach (var skill in Model.Resume.CandidateSkills)
+                                        {
+                                            <span class="py-1 px-2 bg-white border"
+                                                  style="font-size: 0.9rem;">@skill.Skill.SkillName</span>
+                                        }
+                                    }
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12">
+                        <section class="d-flex flex-column bg-white rounded-3 p-3">
+                            <div class="d-flex border-bottom">
+                                <div class="flex-grow-1 d-flex flex-column">
+                                    <h5>Kinh nghiệm làm việc</h5>
+                                    <p>
+                                        Kinh nghiệm chi tiết phản ánh kỹ năng, giá trị và đóng góp của bạn trong thời
+                                        gian
+                                        bạn làm việc tại các công ty trước đây.
+                                    </p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <img src="~/img/work-experience.svg" alt="">
+                                </div>
+                                <div class="flex-shrink-0 ps-4">
+                                    <a role="button" class="fw-bold fs-5 text-muted btn-show-modal">
+                                        <i class="fa-regular fa-pen-to-square" data-info-area="Kinh nghiệm làm việc"
+                                           data-bs-toggle="modal" data-bs-target="#staticBackdrop"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="work-experience-container">
+                                @if (Model.Resume != null && Model.Resume.Experiences?.Count > 0)
+                                {
+                                    foreach (var experience in Model.Resume.Experiences)
+                                    {
+                                        <div class="d-flex flex-lg-row flex-column gap-3 my-3 px-2 pt-2 pb-4 border-bottom" style="font-size: 0.9rem;">
+                                            <div class="text-nowrap align-self-start">
+                                                @experience.StartDate.ToString("MM/yyyy") -
+                                                @experience.EndDate.ToString("MM/yyyy")
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-1">
+                                                    <span class="text-danger fw-bold">@experience.Position</span> tại <span class="fw-bold">@experience.CompanyName</span>
+                                                </p>
+                                                <p class="mb-1">
+                                                    @experience.Description
+                                                </p>
+                                                <p class="fw-bold mb-1">Kỹ năng</p>
+                                                <p class="d-flex flex-wrap gap-3">
+                                                    @if (experience.ExperienceSkills?.Count > 0)
+                                                    {
+                                                        foreach (var experienceSkill in experience.ExperienceSkills)
+                                                        {
+                                                            <span class="py-1 px-2 bg-white border">@experienceSkill.Skill.SkillName</span>
+                                                        }
+                                                    }
+                                                </p>
+                                                <div class="d-flex flex-wrap gap-3 my-3 experience-project-container" data-experience-project-id="@experience.Id">
+                                                    @if (experience.ExperienceProjects?.Count > 0)
+                                                    {
+                                                        foreach (var project in experience.ExperienceProjects)
+                                                        {
+                                                            <div class="py-1 px-2 mb-1 fw-bold w-100" style="background-color: #f5f5f5;">
+                                                                <p class="d-flex justify-content-between align-items-baseline mb-2">
+                                                                    <span class="">Dự án</span>
+                                                                    <a role="button" class="btn-sm btn-outline-danger rounded-pill btn-delete-experience-project"
+                                                                       title="Xóa dự án" data-project-id="@project.Id">
+                                                                        <i class="fa-solid fa-xmark"></i>
+                                                                    </a>
+                                                                </p>
+                                                                <div class="d-flex w-100 justify-content-between">
+                                                                    <span class="text-dark">@project.Title</span>
+                                                                    <span>
+                                                                        @project.StartDate.ToString("MM/yyyy") -
+                                                                        @project.EndDate.ToString("MM/yyyy")
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                </div>
+
+                                                <div class="d-flex">
+                                                    <a role="button"
+                                                       class="btn btn-sm btn-outline-dark rounded-3 btn-add-project"
+                                                       data-bs-toggle="modal" data-bs-target="#experience-project-modal" data-experience-id="@experience.Id">
+                                                        <i class="fa-solid fa-circle-plus me-2"></i>Thêm dự án
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="ms-auto align-self-center">
+                                                <button class="btn btn-delete-experience" data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        title="Xóa" data-experience-id="@experience.Id">
+                                                    <i class="fa-regular fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12">
+                        <section class="d-flex flex-column bg-white rounded-3 p-3">
+                            <div class="d-flex border-bottom">
+                                <div class="flex-grow-1 d-flex flex-column">
+                                    <h5>Học vấn</h5>
+                                    <p>
+                                        Thêm thông tin học vấn vào hồ sơ giúp tóm tắt nền tảng và giá trị mà bạn đã đạt
+                                        được
+                                        và có thể hỗ trợ cho công việc
+                                    </p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <img src="~/img/education.svg" alt="">
+                                </div>
+                                <div class="flex-shrink-0 ps-4">
+                                    <a role="button" class="fw-bold fs-5 text-muted btn-show-modal">
+                                        <i class="fa-regular fa-pen-to-square" data-info-area="Học vấn"
+                                           data-bs-toggle="modal" data-bs-target="#staticBackdrop"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="education-container">
+                                @if (Model.Resume != null && Model.Resume.Educations?.Count > 0)
+                                {
+                                    foreach (var education in Model.Resume.Educations)
+                                    {
+                                        <div class="d-flex gap-3 my-3 p-2" style="font-size: 0.9rem;">
+                                            <div class="text-nowrap">
+                                                @education.StartDate.ToString("MM/yyyy") -
+                                                @education.CompletionDate.ToString("MM/yyyy")
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-1 fw-bold">@education.University</p>
+                                                <p class="mb-1">@education.Major</p>
+                                                <p class="mb-1" style="font-size: .8rem; font-style: italic;">
+                                                    GPA @education.GPA
+                                                </p>
+                                            </div>
+                                            <div class="ms-auto align-self-center">
+                                                <button class="btn btn-delete-education" data-education-id="@education.Id" data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        title="Xóa">
+                                                    <i class="fa-regular fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12">
+                        <section class="d-flex flex-column bg-white rounded-3 p-3">
+                            <div class="d-flex border-bottom">
+                                <div class="flex-grow-1 d-flex flex-column">
+                                    <h5>Dự án</h5>
+                                </div>
+                                <div class="flex-shrink-0 ps-4">
+                                    <a role="button" class="fw-bold fs-5 text-muted btn-show-modal">
+                                        <i class="fa-regular fa-pen-to-square" data-info-area="Dự án"
+                                           data-bs-toggle="modal" data-bs-target="#staticBackdrop"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-container">
+                                @if (Model.Resume != null && Model.Resume.Project?.Count > 0)
+                                {
+                                    foreach (var project in Model.Resume.Project)
+                                    {
+                                        <div class="d-flex gap-3 my-3 p-2" style="font-size: 0.9rem;">
+                                            <div class="text-nowrap">
+                                                @project.StartDate.ToString("MM/yyyy") - @project.EndDate.ToString("MM/yyyy")
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-1 fw-bold">@project.Title</p>
+                                                <p class="mb-1 fw-bold text-danger">@project.Position</p>
+                                                <p class="mb-1">@project.Description</p>
+                                                <p class="mb-1 fw-light fst-italic">@project.LinkGit</p>
+                                            </div>
+                                            <div class="ms-auto align-self-center">
+                                                <button class="btn btn-delete-project" data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        title="Xóa" data-project-id="@project.Id">
+                                                    <i class="fa-regular fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12">
+                        <section class="d-flex flex-column bg-white rounded-3 p-3">
+                            <div class="d-flex border-bottom">
+                                <div class="flex-grow-1 d-flex flex-column">
+                                    <h5>Ngoại ngữ</h5>
+                                </div>
+                                <div class="flex-shrink-0 ps-4">
+                                    <a role="button" class="fw-bold fs-5 text-muted btn-show-modal">
+                                        <i class="fa-regular fa-pen-to-square" data-info-area="Ngoại ngữ"
+                                           data-bs-toggle="modal" data-bs-target="#staticBackdrop"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="language-container">
+                                @if (Model.Resume != null && Model.Resume.ForeignLanguages?.Count > 0)
+                                {
+                                    foreach (var language in Model.Resume.ForeignLanguages)
+                                    {
+                                        <div class="d-flex gap-3 my-3 p-2" style="background-color: #f5f5f5;">
+                                            <span class="py-1 px-2 fw-bold"
+                                                  style="font-size: 0.9rem;">@language.LanguageName</span>
+                                            <span class="py-1 px-2" style="font-size: 0.9rem;">@language.Degree</span>
+                                            <div class="ms-auto align-self-center">
+                                                <button class="btn btn-delete-foreign-language" data-bs-toggle="tooltip" data-bs-placement="top" data-foreign-language-id="@language.Id"
+                                                        title="Xóa">
+                                                    <i class="fa-regular fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mt-3 mt-lg-0">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="p-3 fw-bold rounded-3 bg-white">
+                            <a class="btn btn-outline-dark rounded-pill" data-bs-toggle="collapse"
+                               href="#collapseExample" role="button" aria-expanded="false"
+                               aria-controls="collapseExample">
+                                <i class="fa-solid fa-eye pe-2"></i>Xem CV
+                            </a>
+                        </div>
+                        <div class="collapse" id="collapseExample">
+                            <div class="bg-white" style="height: 200px;">
+                                <embed id="view-cv-demo" src=".@Model.Resume!.CvUrl"
+                                       type="application/pdf" height="200" width="100%">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="bg-white rounded-3">
+                            <div class="form-check form-switch p-3 d-flex gap-3 rounded-3"
+                                 style="background-color: #fbd5d5;">
+                                <input asp-for="@Model.Resume.JobSearchMode" class="form-check-input ms-0" type="checkbox" checked="@Model.Resume.JobSearchMode">
+                                <label class="form-check-label fw-bold" for="flexSwitchCheckDefault">
+                                    Bật chế độ tìm
+                                    việc
+                                </label>
+                            </div>
+                            <div class="p-3">
+                                Bật chế độ tìm việc để kết nối với nhiều nhà tuyển dụng
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 position-relative">
+                        <div class="carousel slide rounded-3" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active" data-bs-interval="2000">
+                                    <img src="~/img/resume-1.jpg" class="d-block w-100 rounded-3" alt="..."
+                                         style="height: 400px">
+                                </div>
+                                <div class="carousel-item" data-bs-interval="2000">
+                                    <img src="~/img/resume-2.jpg" class="d-block w-100 rounded-3" alt="..."
+                                         style="height: 400px">
+                                </div>
+                            </div>
+                            <div class="position-absolute d-flex justify-content-center w-100" style="bottom: 10%;">
+                                <a asp-area="" asp-controller="Resume" asp-action="Index"
+                                   class="btn btn-primary rounded-pill">Tạo CV</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+
+<div class="modal fade" id="experience-project-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="project-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="project-modal-label">Dự án đã tham gia</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form class="modal-body" id="add-experience-project-form">
+                <div>
+                    <div class="d-flex p-3 mb-3"
+                         style="background-color: #f5f5f5; font-size: 0.9rem;">
+                        <div class="flex-grow-1 d-flex flex-column gap-2">
+                            <div>
+                                <label class="text-dark" style="font-size: 0.9rem; font-weight: 600;">Tên dự án<span class="text-danger ms-1">(*)</span></label>
+                                <input class="form-control" type="text" id="experience-project-name-field" required>
+                            </div>
+                            <div>
+                                <label class="text-dark" style="font-size: 0.9rem; font-weight: 600;">Vai trò<span class="text-danger ms-1">(*)</span></label>
+                                <input class="form-control" type="text" id="experience-project-position-field" required>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <div class="flex-grow-1">
+                                    <label class="text-dark" style="font-size: 0.9rem; font-weight: 600;">
+                                        Thời gian bắt
+                                        đầu<span class="text-danger ms-1">(*)</span>
+                                    </label>
+                                    <input class="form-control" type="date" id="experience-project-start-date-field" required>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <label class="text-dark" style="font-size: 0.9rem; font-weight: 600;">
+                                        Thời gian kết
+                                        thúc<span class="text-danger ms-1">(*)</span>
+                                    </label>
+                                    <input class="form-control" type="date" id="experience-project-end-date-field" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="text-danger ms-1" style="font-size: .8rem;">(*) Bắt buộc</span>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger rounded-3 btn-cancel" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="submit" form="add-experience-project-form" class="btn btn-outline-primary rounded-3 btn-save-project">Lưu lại</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="update-resume-form" class="modal-body"></form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger rounded-3 btn-cancel" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="submit" form="update-resume-form" class="btn btn-outline-primary rounded-3 btn-save">Lưu lại</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/area/assets/plugins/vietnamlocal/vietnamlocalselector.min.js"></script>
+    <script src="~/area/assets/plugins/ckeditor/ckeditor5/ckeditor.min.js"></script>
+    <script src="~/js/ProfilePage/createOnlineProfile.js"></script>
+}

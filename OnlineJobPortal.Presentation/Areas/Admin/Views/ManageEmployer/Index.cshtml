@@ -1,0 +1,139 @@
+<div class="row min-vh-100 bg-white rounded-3 p-3">
+    <div class="col-12">
+        <table id="tbl-manage-job-post" class="responsive" style="font-size: .9rem;">
+            <thead></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var table = $('#tbl-manage-job-post').DataTable({
+            language: {
+                emptyTable: "Chưa có người dùng nào"
+            },
+            responsive: true,
+            ordering: true,
+            searching: true,
+            columnDefs: [
+                { "width": "15%", "targets": 2 }
+            ],
+            ajax: {
+                url: '/Admin/ManageEmployer/GetAllEmployer',
+                type: 'GET'
+            },
+            columns: [
+                {
+                    orderable: false,
+                    className: 'dt-control',
+                    data: null,
+                    defaultContent: '',
+                },
+                {
+                    data: 'id',
+                    title: 'ID',
+                    render: function (data, type, row) {
+                        return type === 'display' ? '#' + data : data;
+                    }
+                },
+                {
+                    data: 'fullName',
+                    title: 'Họ và Tên',
+                },
+                {
+                    data: 'nationalId',
+                    title: 'Quốc Tịch',
+                },
+                {
+                    data: 'dateOfBirth',
+                    title: 'Ngày Sinh',
+                },
+                {
+                    data: 'address',
+                    title: 'Địa Chỉ'
+                },
+                {
+                    data: 'company.companyName',
+                    title: 'Công Ty'
+                },
+                // {
+                //     data: 'position',
+                //     title: 'Chức Vụ'
+                // },
+                {
+                    responsivePriority: 1,
+                    data: 'id',
+                    title: "Thao tác",
+                    orderable: false,
+                    render: function (data, type, row) {
+                       
+                           var today = new Date().getTime();
+                            var lockout = new Date(row.user.lockoutEnd).getTime();
+
+                             if (lockout > today) {
+                        return `
+                        <div class="text-center">
+                             <a onclick=LockUnlock('${data}') class="btn btn-danger text-white" style="cursor:pointer; width:100px;">
+                                    <i class="bi bi-lock-fill"></i>  Lock
+                                </a>
+                        </div>
+                    `
+                    }
+                    else {
+                       
+                        return `   
+                        <div class="text-center">
+                              <a onclick=LockUnlock('${data}') class="btn btn-success text-white" style="cursor:pointer; width:100px;">
+                                    <i class="bi bi-unlock-fill"></i>  UnLock
+                                </a>
+                        </div>
+                    `
+                    }
+                    }
+                }
+            ]
+        });
+
+        function loadData() {
+            table.ajax.reload();
+        }
+
+        $(document).ready(function () {
+            loadData();
+        });
+
+        $(document).on('click', '.btn-danger', function (e) {
+            e.preventDefault();
+            let btnCancel = $(this);
+            let userId = btnCancel.data('job-post-id');
+            $.ajax({
+                type: "GET",
+                dataType: "json",
+                data: { jobPostId: jobPostId },
+                url: "/Admin/ManageEmployer/LockUnlockEmployer?id=",
+                success: function (res) {
+                        console.log(res);
+                     toastr.success(res.data);
+                },
+                error: function (err) {
+                    console.log(err);
+                }
+            });
+        });
+
+                function LockUnlock(id) {
+            $.ajax({
+                url: '/Admin/ManageEmployer/LockUnlockEmployer?userId=' + id,
+             //   data: JSON.stringify(id),
+                contentType: "application/json",
+                success: function (data) {
+                    table.ajax.reload();
+                        toastr.success(data.data);
+
+                }
+            });
+        }
+
+    </script>
+}

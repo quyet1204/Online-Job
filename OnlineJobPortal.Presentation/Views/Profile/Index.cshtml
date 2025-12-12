@@ -1,0 +1,278 @@
+﻿@using OnlineJobPortal.Domain.Entities
+@model Candidate
+<style>
+    a:hover {
+        color: #17b85f !important;
+    }
+
+    .avatar-section {
+        height: 150px;
+        width: 150px;
+        border: 1px solid #ccc;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .avatar-section img {
+        height: 150px;
+        width: 150px;
+        object-fit: fill;
+    }
+
+    .avatar-section__button {
+        background-color: #ccc;
+        width: 100%;
+        overflow: hidden;
+        top: 80%;
+        padding: 2px;
+        font-size: 1.2rem;
+        display: none;
+    }
+
+    .avatar-section__button:hover {
+        color: #17b85f;
+        background-color: #ccddd3;
+    }
+
+    .avatar-section:hover .avatar-section__button {
+        display: block;
+    }
+</style>
+
+<main class="container-fluid min-vh-100 bg-light py-4">
+    <div class="container min-vh-100 p-4">
+        <form class="row" method="post" asp-area="" asp-controller="Profile" asp-action="UpdateProfile">
+            <div class="col-12 mb-3">
+                <section
+                    class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 gap-lg-5 bg-white p-3 rounded-3">
+                    <div class="avatar-section position-relative">
+                        <input type="text" hidden asp-for="@Model.Id">
+                        <input type="text" hidden asp-for="@Model.UserId">
+                        @if (Model.AvatarUrl != null)
+                        {
+                            <img id="avatar_image" src="@Model.AvatarUrl" alt="">
+
+                        }
+                        else
+                        {
+                            <img id="avatar_image" src="~/img/default_user.png" alt="">
+
+                        }
+                        <input id="avatar_image-file" type="file" accept="image/*" hidden>
+                        <input type="text" asp-for="@Model.AvatarUrl" hidden>
+                        <a role="button" onclick="$('#avatar_image-file').click()"
+                            class="position-absolute text-center avatar-section__button" data-bs-toggle="tooltip"
+                            data-bs-placement="bottom" title="Đổi ảnh đại diện">
+                            <i class="fa-solid fa-camera"></i>
+                        </a>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h3 class="position-relative">@Model.FullName
+                            @if (Model.Resume != null)
+                            {
+                                <span class="position-absolute top-0 badge badge__primary" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" title="Chưa cập nhật hồ sơ Online">New Star</span>
+                            }
+                            else
+                            {
+                                <span class="position-absolute top-0 badge badge__new" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" title="Chưa cập nhật hồ sơ Online">New Member</span>
+                            }
+                        </h3>
+                        <div class="d-flex gap-3 align-items-baseline">
+                            @if (Model.Resume != null && Model.Resume.Position != null)
+                            {
+                                <span class="text-muted fw-bold fs-5">@Model.Resume.Position</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted fw-bold fs-5">Vị trí công việc</span>
+                            }
+                            @if (Model.Resume != null && Model.Resume.YearOfExperiences != null)
+                            {
+                                <span class="text-muted fw-bold fs-6">@Model.Resume.YearOfExperiences</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted fw-bold fs-6">Số năm kinh nghiệm</span>
+                            }
+
+                        </div>
+                        @if (Model.Address != null)
+                        {
+                            <span class="text-muted fs-6">@Model.Address</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted fs-6">Chưa cập nhật địa chỉ</span>
+
+                        }
+                    </div>
+                    <div class="align-self-start" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        title="Cập nhật hồ sơ">
+                        <a class="btn btn-outline-dark rounded-pill btn-edit">
+                            <i class="fa-solid fa-gear pe-2"></i>Chỉnh sửa
+                        </a>
+                    </div>
+                </section>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <section class="d-flex justify-content-between align-items-stretch bg-white rounded-3">
+                            <div class="flex-grow-1 d-flex flex-column gap-2 px-3 pt-3 pb-5">
+                                <h5 class="text-muted text-capitalize">Thông tin cá nhân</h5>
+                                <div class="row g-3">
+                                    <div class="col-lg-6 d-flex flex-column">
+                                        <label class="form-label" for="">Họ và tên</label>
+                                        <input disabled class="form-control" type="text"
+                                             asp-for="@Model.FullName">
+                                    </div>
+                                    <div class="col-lg-6 d-flex flex-column">
+                                        <label class="form-label" for="">Ngày sinh</label>
+                                        <input disabled class="form-control" type="date" asp-for="@Model.DateOfBirth">
+                                    </div>
+                                    <div class="col-lg-6 d-flex flex-column">
+                                        <label class="form-label" for="">Căn cước/CMND</label>
+                                        <input disabled class="form-control" type="text" placeholder="Vd. 385822918"
+                                            asp-for="NationalId">
+                                    </div>
+                                    <div class="col-lg-6 d-flex flex-column">
+                                        <label class="form-label" for="">Giới tính</label>
+                                        <div class="d-flex gap-4">
+                                            @using OnlineJobPortal.Domain.Enums
+                                            @foreach (var value in Enum.GetValues(typeof(Gender)))
+                                            {
+                                                <div class="form-check form-check-inline">
+                                                    @Html.RadioButtonFor(m => m.Gender, value, new
+                                                        {
+                                                            id = value,
+                                                            @class =
+                                                             "form-check-input",
+                                                            disabled = true
+                                                        })
+                                                    @Html.LabelFor(m => m.Gender, ((Gender)value).ToString())
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12">
+                        <section class="d-flex justify-content-between align-items-stretch bg-white rounded-3">
+                            <div class="flex-grow-1 d-flex flex-column gap-2 px-3 pt-3">
+                                <h5 class="text-muted text-capitalize">Thông tin liên lạc</h5>
+                                <div class="row g-3">
+                                    <div class="col-lg-6 d-flex flex-column">
+                                        <label class="form-label" for="">Địa chỉ email</label>
+                                        <input readonly class="form-control" type="text"
+                                            placeholder="Vd. dunghuynh@gmail.com" asp-for="@Model.User.Email">
+                                    </div>
+                                    <div class="col-lg-6 d-flex flex-column">
+                                        <label class="form-label" for="">Số điện thoại</label>
+                                        <input disabled class="form-control" type="text" placeholder="Vd. 0776573854"
+                                            asp-for="@Model.User.PhoneNumber">
+                                    </div>
+                                    <div class="col-12 d-flex flex-column">
+                                        <label class="form-label" for="">Địa chỉ</label>
+                                        <input disabled class="form-control" type="text"
+                                            placeholder="Vd. Hẻm 51, đường 3/2, phường Xuân Khánh, quận Ninh Kiều, TP Cần Thơ"
+                                            asp-for="@Model.Address">
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="d-flex justify-content-around bg-white rounded-3 py-4">
+                            <button class="btn btn-danger btn-cancel" style="display: none;">Hủy bỏ</button>
+                            <button class="btn btn-primary btn-save" type="submit" style="display: none;">Lưu
+                                lại</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mt-3 mt-lg-0">
+                <div class="row g-3">
+                    <div class="col-12 position-relative">
+                        <div class="carousel slide rounded-3" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active" data-bs-interval="2000">
+                                    <img src="~/img/resume-1.jpg" class="d-block w-100 rounded-3" alt="..."
+                                        style="height: 400px">
+                                </div>
+                                <div class="carousel-item" data-bs-interval="2000">
+                                    <img src="~/img/resume-2.jpg" class="d-block w-100 rounded-3" alt="..."
+                                        style="height: 400px">
+                                </div>
+                            </div>
+                            <div class="position-absolute d-flex justify-content-around w-100" style="bottom: 10%;">
+                                <a asp-area="" asp-controller="Resume" asp-action="Index"
+                                    class="btn btn-primary rounded-pill">Tạo CV</a>
+                                <a asp-area="" asp-controller="Profile" asp-action="CreateOnlineProfile"
+                                    class="btn btn-secondary rounded-pill">Hồ sơ Online</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/area/assets/plugins/vietnamlocal/vietnamlocalselector.min.js"></script>
+
+    <script>
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+
+        $(document).ready(function () {
+            const btnEdit = $('.btn-edit');
+            const btnSave = $('.btn-save');
+            const btnCancel = $('.btn-cancel');
+            btnEdit.click(function () {
+                $('input, select').removeAttr("disabled");
+                btnCancel.show();
+                btnSave.show();
+                btnEdit.hide();
+            });
+
+            $("#avatar_image-file").change(function (e) {
+                var avatarImg = $("#avatar_image");
+
+                if (e.target.files.length > 0) {
+                    var file = e.target.files[0];
+                    var reader = new FileReader();                    
+
+                    reader.onload = function (event) {
+                        avatarImg.attr("src", event.target.result);
+                    };
+
+                    reader.readAsDataURL(file);
+
+                    var formData = new FormData();
+                    formData.append("avatarFile", file);
+
+                    $.ajax({
+                        url: "/Profile/UpdateAvatar",
+                        type: "POST",
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function (response) {
+                            $('#AvatarUrl').val(response);
+                        },
+                        error: function (error) {
+                            console.error("Lỗi khi tải lên hình ảnh: " + error);
+                        }
+                    });
+                } else {
+                    avatarImg.attr("src", "");
+                }
+            });
+        });
+    </script>
+}
