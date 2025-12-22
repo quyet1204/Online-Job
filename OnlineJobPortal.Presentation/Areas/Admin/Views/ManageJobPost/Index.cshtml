@@ -116,6 +116,22 @@
                     }
                 },
                 {
+                    // responsivePriority: 1,
+                    // data: 'id',
+                    // title: "Thao tác",
+                    // orderable: false,
+                    // render: function (data, type, row) {
+                    //     return type === 'display' ?
+                    //         '<div class="d-flex justify-content-around">'
+                    //         + '<a href="/Employer/JobPost/ShowJobPostDetail?id=' + data + '" data-job-post-id="' + data + '" class="btn btn-outline-info btn-sm btn-view" role="button"'
+                    //         + 'data-bs-toggle="tooltip" data-bs-placement="bottom" title="Xem chi tiết">'
+                    //         + '<i class="fa-solid fa-eye"></i></a>'
+                    //         + '<a href="" data-job-post-id="' + data + '" class="btn btn-outline-danger btn-sm btn-cancel" role="button"'
+                    //         + 'data-bs-toggle="tooltip" data-bs-placement="bottom" title="Xóa bài đăng">'
+                    //         + '<i class="fa-solid fa-circle-xmark"></i></a>'
+                    //         + '</div>'
+                    //         : data;
+                    // }
                     responsivePriority: 1,
                     data: 'id',
                     title: "Thao tác",
@@ -123,7 +139,7 @@
                     render: function (data, type, row) {
                         return type === 'display' ?
                             '<div class="d-flex justify-content-around">'
-                            + '<a href="/Employer/JobPost/ShowJobPostDetail?id=' + data + '" data-job-post-id="' + data + '" class="btn btn-outline-info btn-sm btn-view" role="button"'
+                            + '<a href="/Admin/ManageJobPost/ShowJobPostDetail?id=' + data + '" data-job-post-id="' + data + '" class="btn btn-outline-info btn-sm btn-view" role="button"'
                             + 'data-bs-toggle="tooltip" data-bs-placement="bottom" title="Xem chi tiết">'
                             + '<i class="fa-solid fa-eye"></i></a>'
                             + '<a href="" data-job-post-id="' + data + '" class="btn btn-outline-danger btn-sm btn-cancel" role="button"'

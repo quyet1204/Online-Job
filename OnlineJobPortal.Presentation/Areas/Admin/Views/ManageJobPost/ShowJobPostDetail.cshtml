@@ -131,7 +131,8 @@
                                                             data-candidate-id="@applied.CandidateId"
                                                             data-apply-id="@applied.Id"><i class="fa-solid fa-eye"></i></a>
                                                     </span>
-                                                    <span data-bs-toggle="tooltip" data-bs-placement="bottom"
+
+                                                  @*  <span data-bs-toggle="tooltip" data-bs-placement="bottom"
                                                         title="Duyệt hồ sơ">
                                                         <a class="btn btn-outline-primary fs-5 rounded-3 border px-2 py-1 btn-approval"
                                                             role="button" data-candidate-id="@applied.CandidateId" data-job-post-id="@applied.JobPostId" data-apply-id="@applied.Id" data-bs-toggle="modal" data-bs-target="#appoinment-modal"><i
@@ -142,7 +143,9 @@
                                                         <a class="btn btn-outline-danger fs-5 rounded-3 border px-2 py-1 btn-reject-profile"
                                                             role="button" data-apply-id="@applied.Id"><i
                                                                 class="fa-solid fa-circle-xmark"></i></a>
-                                                    </span>
+                                                    </span>*@
+
+
                                                 </div>
                                             </div>
                                         }
@@ -410,7 +413,7 @@
 </div>
 
 <!-- Appointment Modal -->
-<div class="modal fade" id="appoinment-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="appointment-label" aria-hidden="true">
+@* <div class="modal fade" id="appoinment-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="appointment-label" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
@@ -427,9 +430,9 @@
                 <label class="form-label">Nội dung<span class="text-danger ms-1">*</span></label>
                 <div id="appointment-modal-content" class="">
 
-                </div>
+                </div> *@
                 @* <textarea id="appointment-modal-content" class="form-control" required style="height: 100px"></textarea> *@
-            </div>
+     @*        </div>
         </form>
       </div>
       <div class="modal-footer">
@@ -438,7 +441,7 @@
       </div>
     </div>
   </div>
-</div>
+</div> *@
 
 
 @section Scripts {

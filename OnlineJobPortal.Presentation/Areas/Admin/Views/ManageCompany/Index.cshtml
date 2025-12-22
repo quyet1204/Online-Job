@@ -45,9 +45,17 @@
                     data: 'owner',
                     title: 'Người Quản Lý',
                 },
+                // {
+                //     data: 'establishmentDate',
+                //     title: 'Ngày Thành Lập',
+                // },
                 {
                     data: 'establishmentDate',
                     title: 'Ngày Thành Lập',
+                     render: function (data, type, row) {
+                // Cắt chuỗi tại chữ 'T' và lấy phần đầu tiên
+                    return data ? data.split('T')[0] : '';
+                    }
                 },
                 {
                     data: 'address',

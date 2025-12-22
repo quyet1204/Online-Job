@@ -110,22 +110,6 @@
                                         Kinh
                                         nghiệm
                                     </button>
-                                     @* @if (resume.Candidate.SaveCandidates != null && resume.Candidate.SaveCandidates.Count > 0)
-                                     {
-                                         var saveList = resume.Candidate.SaveCandidates.Select(s => s.CandidateId);
-                                         if (saveList.Contains(resume.CandidateId))
-                                         {
-                                             <a class="fw-bold btn btn-primary text-white btn-save-candidate" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Lưu ứng viên" data-candidate-id="@resume.CandidateId">
-                                                 <i class="fa-regular fa-heart me-2"></i> <span>Hủy Lưu</span>
-                                             </a>
-                                         }
-                                     }
-                                     else
-                                     {
-                                         <a class="fw-bold btn btn-outline-primary btn-save-candidate" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Lưu ứng viên" data-candidate-id="@resume.CandidateId">
-                                             <i class="fa-regular fa-heart me-2"></i> <span>Lưu</span>
-                                         </a>
-                                     } *@
                                 </div>
                             </div>
                         </div>
@@ -231,7 +215,7 @@
                     type: "GET",
                     dataType: "json",
                     data: { candidateId: candidateId },
-                    url: "/Admin/Candidate/GetResumeByCandidateId",
+                    url: "/Admin/ManageCandidate/GetResumeByCandidateId",
                     success: function (res) {
                         if (res != null) {
                             for (let i = 0; i < res.experiences.length; i++) {
@@ -300,6 +284,9 @@
                 result = result.reverse().join('/');
                 return result;
             }
+
+            //
+
         });
     </script>
 }

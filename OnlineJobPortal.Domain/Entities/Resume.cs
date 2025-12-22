@@ -1,4 +1,5 @@
 ﻿using OnlineJobPortal.Domain.Common;
+using System.ComponentModel.DataAnnotations;
 
 namespace OnlineJobPortal.Domain.Entities
 {

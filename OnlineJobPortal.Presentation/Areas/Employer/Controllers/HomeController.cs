@@ -16,6 +16,7 @@ namespace OnlineJobPortal.Presentation.Areas.Employer.Controllers
         {
             this.mediator = mediator;
             this.currentUserService = currentUserService;
+            this.currentUserService = currentUserService;
         }
         public IActionResult Index()
         {

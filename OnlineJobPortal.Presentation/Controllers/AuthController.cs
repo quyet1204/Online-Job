@@ -175,8 +175,9 @@ namespace OnlineJobPortal.Presentation.Controllers
                     }
 
                     SuccessMessage = "Đăng ký nhà tuyển dụng thành công.";
-                    return RedirectToAction("Index", "Home", new { area = "Employer" });
-                }
+					//return RedirectToAction("Index", "Home", new { area = "Employer" });
+					return RedirectToAction("Login");
+				}
                 throw new Exception();
             }
             catch

@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using OnlineJobPortal.Application.Futures.ResumeFeatures.Queries;
 using OnlineJobPortal.Infrastructure.Context;
 
 namespace OnlineJobPortal.Presentation.Areas.Admin.Controllers
@@ -41,5 +43,27 @@ namespace OnlineJobPortal.Presentation.Areas.Admin.Controllers
                .FirstOrDefaultAsync(r => r.CandidateId == candidateId);
             return Json(result);
         }
-    }
+		//test
+		public async Task<IActionResult> LockUnlockCandidate(int userId)
+		{
+			var user = await _context.Candidates.Where(x => x.Id == userId).Include(x => x.User).FirstOrDefaultAsync();
+			if (user != null)
+			{
+				if (user.User.LockoutEnd != null && user.User.LockoutEnd > DateTime.Now)
+				{
+					user.User.LockoutEnd = DateTime.Now;
+					await _context.SaveChangesAsync();
+					return Json(new { data = "Mở khóa người dùng thành công" });
+				}
+				else
+				{
+					user.User.LockoutEnd = DateTime.Now.AddYears(100);
+					await _context.SaveChangesAsync();
+					return Json(new { data = "Khóa người dùng thành công" });
+				}
+			}
+			return Json(new { data = "Có lỗi xảy ra" });
+		}
+
+	}
 }
