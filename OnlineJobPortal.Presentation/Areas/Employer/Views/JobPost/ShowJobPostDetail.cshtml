@@ -95,7 +95,8 @@
                                                     <span class="">@Model.Title</span>
                                                     <span class="fst-italic" style="font-size: .8rem;">Ngày nộp:
                                                         @applied.CreateAt</span>
-                                                </div>
+                                                </div>                                       
+
                                                 <div class="flex-grow-1 align-self-center status">
                                                     @{
                                                         switch (applied.Status.ToLower())
@@ -492,6 +493,7 @@
         }
 
         $(document).ready(function() {
+            
             callAjaxToJoinGroup();
             async function callAjaxToJoinGroup(){
                 try{
@@ -588,6 +590,9 @@
                         break;
                 }
             });
+
+
+
 
         });
     </script>

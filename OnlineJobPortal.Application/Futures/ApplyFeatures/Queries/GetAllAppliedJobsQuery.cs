@@ -40,7 +40,8 @@ namespace OnlineJobPortal.Application.Futures.ApplyFeatures.Queries
                 .Include(a => a.Conversations)
                 .Include(a => a.JobPost.District.Province)
                 .Where(a => a.CandidateId == request.CandidateId)
-                .ToListAsync();
+				 .OrderByDescending(x => x.CreateAt)
+				.ToListAsync();
             return result;
         }
     }

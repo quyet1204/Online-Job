@@ -19,7 +19,8 @@ namespace OnlineJobPortal.Presentation.Areas.Admin.Controllers
 		}
 		public async Task<IActionResult> GetAllJobPost()
 		{
-			var jobPosts = await _context.JobPosts.Include(x => x.Applications).ToListAsync();
+			var jobPosts = await _context.JobPosts.Include(x => x.Applications)
+				.Include(x => x.Employer).ThenInclude(x => x.Company).ToListAsync();
 
 			return Json(new { data = jobPosts });
 		}

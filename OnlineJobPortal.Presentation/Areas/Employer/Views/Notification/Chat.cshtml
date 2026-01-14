@@ -113,6 +113,16 @@
         const recipientName = $("#recipient-name");
         const recipientImage = $("#recipient-image");
 
+         const hasChatParams = new URLSearchParams(window.location.search).has("userId");
+
+        const preselectUserId = hasChatParams
+            ? new URLSearchParams(window.location.search).get("userId")
+            : null;
+
+        const preselectConversationId = hasChatParams
+            ? new URLSearchParams(window.location.search).get("conversationId")
+            : null;
+
         $(document).on('click', ".recipient", function (e) {
             $(".recipient").removeClass("active");
             let recipient = $(this);
@@ -135,6 +145,12 @@
                         for (let i = 0; i < res.length; i++) {
                             renderRecipientContainer(res[i], res[i].conversationId);
                         }
+
+                        if (hasChatParams) {
+                    setTimeout(() => {
+                        autoSelectRecipient(preselectUserId, preselectConversationId);
+                    }, 0);
+                }
                     } else {
                         renderNoResult()
                     }
@@ -143,6 +159,23 @@
                     console.log(err);
                 }
             });
+        }
+
+                function autoSelectRecipient(userId, conversationId) {
+            if (!userId) return;
+
+            const el = $(
+                `.recipient[data-user-id='${userId}'][data-conversation-id='${conversationId}']`
+            );
+
+        if (el.length === 0) {
+            const fallback = $(`.recipient[data-user-id='${userId}']`);
+            fallback.first().trigger("click");
+        }
+
+            if (el.length > 0) {
+                el.trigger("click");
+            }
         }
 
         function renderRecipientContainer(data, conversationId) {

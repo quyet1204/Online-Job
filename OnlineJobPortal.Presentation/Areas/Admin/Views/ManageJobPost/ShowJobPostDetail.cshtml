@@ -56,9 +56,9 @@
                         <a class="btn btn-outline-info active" id="applicant-tab" data-bs-toggle="tab"
                             data-bs-target="#applicant-tab-content" type="button" role="tab"
                             aria-controls="applicant-tab-content" aria-selected="true">Tất cả ứng viên</a>
-                        <a class="btn btn-outline-info" id="suggest-tab" data-bs-toggle="tab"
+                        @* <a class="btn btn-outline-info" id="suggest-tab" data-bs-toggle="tab"
                             data-bs-target="#suggest-tab-content" type="button" role="tab"
-                            aria-controls="suggest-tab-content" aria-selected="true">Gợi ý phù hợp</a>
+                            aria-controls="suggest-tab-content" aria-selected="true">Gợi ý phù hợp</a> *@
                     </div>
                     <p class="m-0 ms-auto d-flex align-items-baseline">
                         <span class="me-2 text-nowrap fw-bold">Lọc theo</span>
@@ -96,7 +96,7 @@
                                                     <span class="fst-italic" style="font-size: .8rem;">Ngày nộp:
                                                         @applied.CreateAt</span>
                                                 </div>
-                                                <div class="flex-grow-1 align-self-center status">
+                                                <div class="flex-grow-1 align-self-center status"> Trạng Thái : 
                                                     @{
                                                         switch (applied.Status.ToLower())
                                                         {
@@ -124,7 +124,7 @@
                                                     }
                                                 </div>
                                                 <div class="d-flex align-items-start gap-2">
-                                                    <span data-bs-toggle="tooltip" data-bs-placement="bottom" title="Xem hồ sơ">
+                                                    @*<span data-bs-toggle="tooltip" data-bs-placement="bottom" title="Xem hồ sơ">
                                                         <a class="btn btn-outline-info fs-5 rounded-3 border px-2 py-1 btn-view-profile"
                                                             role="button" data-bs-toggle="modal"
                                                             data-bs-target="#candidate-info-modal"
